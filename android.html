@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Alvø para Android | Entre na lista</title>
+  <meta name="description" content="O Alvø está chegando no Android. Entre na lista e seja avisado no lançamento, ou teste antes de todo mundo." />
+  <meta property="og:title" content="Alvø para Android | Entre na lista" />
+  <meta property="og:description" content="Todas as provas em um app só, agora no Android. Entre na lista e teste antes de todo mundo." />
+  <meta property="og:image" content="https://alvoapp.com.br/og-home.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="icon" href="logo.png" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--lime:#d6ff3a;--bg:#0b0b0b;--card:#151515;--line:rgba(255,255,255,.1);--mut:#a3a3a3}
+    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:var(--bg);color:#f2f2f2;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100svh}
+    ::selection{background:var(--lime);color:#0b0b0b}
+    a{color:inherit;text-decoration:none}
+    .card{position:relative;margin:10px;border-radius:30px;overflow:hidden;min-height:calc(100svh - 20px);display:flex;flex-direction:column}
+    .bg{position:absolute;inset:0}
+    .bg img{width:100%;height:100%;object-fit:cover;object-position:74% 30%}
+    .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.15) 22%,rgba(0,0,0,.6) 42%,#0b0b0b 66%)}
+    .top{position:relative;z-index:2;margin:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-radius:99px;background:rgba(15,15,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+    .logo{font-size:19px;font-weight:900;letter-spacing:.06em}.logo b{color:var(--lime)}
+    .top a.back{font-size:15px;color:#d4d4d4;padding:6px 12px}
+    .in{position:relative;z-index:2;margin-top:auto;padding:0 24px 30px;max-width:560px;width:100%}
+    .badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px 7px 12px;border-radius:99px;background:rgba(15,15,15,.6);border:1px solid var(--line);margin-bottom:18px}
+    .badge svg{width:16px;height:16px;fill:var(--lime)}
+    h1{font-size:clamp(40px,8vw,72px);font-weight:300;letter-spacing:-.035em;line-height:1.02}
+    h1 b{font-weight:800;color:var(--lime)}
+    .sub{font-size:17px;color:#d4d4d4;margin:14px 0 24px}
+    form{display:grid;gap:10px}
+    label.f{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px}
+    label.f span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+    label.f input{width:100%;background:none;border:0;outline:none;color:#fff;font-size:17px;padding:4px 0;caret-color:var(--lime);font-family:inherit}
+    label.f:focus-within{border-color:var(--lime)}
+    .chk{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer}
+    .chk input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #444;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+    .chk input:checked{background:var(--lime);border-color:var(--lime)}
+    .chk input:checked::after{content:"";width:6px;height:11px;border:solid #0b0b0b;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+    .chk b{display:block;font-size:15px}
+    .chk small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+    button{height:56px;border:0;border-radius:99px;background:var(--lime);color:#0b0b0b;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:4px}
+    button:disabled{opacity:.5}
+    .err{color:#ff8a96;font-size:14px;min-height:20px}
+    .legal{font-size:13px;color:#8c8c8c;margin-top:4px}
+    .legal a{text-decoration:underline;text-underline-offset:2px}
+    .ok{display:none;text-align:left}
+    .ok .big{width:64px;height:64px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin-bottom:18px}
+    .ok .big svg{width:30px;height:30px;stroke:#0b0b0b;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .ok p{font-size:17px;color:#d4d4d4;margin:12px 0 22px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 22px;border-radius:99px;font-weight:700;font-size:16px;cursor:pointer;border:0;font-family:inherit}
+    .btn.lime{background:var(--lime);color:#0b0b0b}
+    .btn.dark{background:#1c1c1c;color:#fff;border:1px solid var(--line)}
+    .done .formwrap{display:none}.done .ok{display:block}
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="bg"><img src="img/hero-natacao.webp" alt="" /></div>
+    <div class="top"><a class="logo" href="./" aria-label="Alvø">ALV<b>Ø</b></a><a class="back" href="./">Voltar ao site</a></div>
+
+    <div class="in">
+      <div class="formwrap">
+        <span class="badge"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Em breve no Android</span>
+        <h1>O Alvø tá chegando <b>no Android.</b></h1>
+        <p class="sub">Deixa seu e-mail que a gente avisa no lançamento. Quem quiser pode testar antes de todo mundo.</p>
+        <form id="f" novalidate>
+          <label class="f"><span>Seu e-mail</span><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@gmail.com" required maxlength="200" /></label>
+          <label class="f"><span>Cidade onde você corre (opcional)</span><input id="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Curitiba" maxlength="80" /></label>
+          <label class="chk"><input id="testar" type="checkbox" /><span><b>Quero testar antes</b><small>Use o mesmo Gmail da sua conta da Play Store, que é por ele que liberamos o teste.</small></span></label>
+          <div class="err" id="err" role="alert"></div>
+          <button id="go" type="submit">Entrar na lista</button>
+          <p class="legal">Usamos seu e-mail só pra avisar do lançamento e do teste. Nada de spam. <a href="privacy.html">Privacidade</a></p>
+        </form>
+      </div>
+
+      <div class="ok">
+        <div class="big"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h1>Você tá <b>na lista!</b></h1>
+        <p id="okTxt">Assim que o Alvø chegar no Android, você recebe um e-mail.</p>
+        <div class="row">
+          <button class="btn lime" id="share" type="button">Chamar quem usa Android</button>
+          <a class="btn dark" href="./">Voltar ao site</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var URL='https://smibeuvxyrvtezktqsqq.supabase.co/rest/v1/lista_android';
+      var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtaWJldXZ4eXJ2dGV6a3Rxc3FxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxMTA2MDEsImV4cCI6MjA5MzY4NjYwMX0.qEUXzWW0DGui-BXSCflSeu9dyBiRuntiwStfYM74_tw';
+      var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
+      var params=new URLSearchParams(location.search);
+      var origem=(params.get('utm_source')||params.get('origem')||(document.referrer?'site':'direto')).slice(0,40);
+      function done(testar){
+        document.getElementById('card').classList.add('done');
+        if(testar)document.getElementById('okTxt').textContent='Assim que o teste abrir, você recebe um e-mail pra entrar antes de todo mundo.';
+        window.scrollTo(0,0);
+      }
+      f.addEventListener('submit',function(e){
+        e.preventDefault();err.textContent='';
+        var email=document.getElementById('email').value.trim();
+        var cidade=document.getElementById('cidade').value.trim();
+        var testar=document.getElementById('testar').checked;
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Confere o e-mail, parece que faltou alguma coisa.';return;}
+        go.disabled=true;go.textContent='Enviando...';
+        fetch(URL,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+          body:JSON.stringify({email:email,cidade:cidade||null,quer_testar:testar,origem:origem})})
+        .then(function(r){
+          if(r.ok||r.status===409){done(testar);return;}
+          throw new Error(r.status);
+        })
+        .catch(function(){err.textContent='Não deu pra enviar agora. Tenta de novo em instantes.';go.disabled=false;go.textContent='Entrar na lista';});
+      });
+      document.getElementById('share').onclick=function(){
+        var d={title:'Alvø no Android',text:'O Alvø, app com todas as provas de corrida, tá chegando no Android. Entra na lista:',url:'https://alvoapp.com.br/android.html'};
+        if(navigator.share){navigator.share(d).catch(function(){});}
+        else{navigator.clipboard&&navigator.clipboard.writeText(d.url);this.textContent='Link copiado';}
+      };
+    })();
+  </script>
+</body>
+</html>

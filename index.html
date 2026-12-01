@@ -2,181 +2,284 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alvø — Todas as corridas num app só</title>
-  <meta name="description" content="O Alvø reúne todas as corridas do Brasil e do mundo num app só: corrida de rua, trail, triathlon, natação e ciclismo. Marque seus alvos, receba lembretes de inscrição e comemore cada medalha." />
-  <meta property="og:title" content="Alvø — Todas as corridas num app só" />
-  <meta property="og:description" content="Corrida de rua, trail, triathlon, natação e ciclismo. Do 5K à maratona, no Brasil e no mundo." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Alvø | Todas as provas em um app só</title>
+  <meta name="description" content="O Alvø reúne mais de 7 mil provas de corrida de rua, trail, triatlo, natação e ciclismo em 37 países. Ache sua próxima prova, receba lembretes de inscrição e guarde cada medalha." />
+  <meta property="og:title" content="Alvø | Todas as provas em um app só" />
+  <meta property="og:description" content="Corrida de rua, trail, triatlo, natação e ciclismo. Do 5 km à maratona, no Brasil e no mundo." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alvoapp.com.br" />
-  <meta name="theme-color" content="#0f0f0f" />
+  <meta property="og:image" content="https://alvoapp.com.br/og-home.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Alvø" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://alvoapp.com.br/og-home.png" />
+  <meta name="apple-itunes-app" content="app-id=6780298704" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="icon" href="logo.png" />
+  <link rel="preload" as="image" href="img/hero-natacao.webp" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --verde: #C0E030; --bg: #0f0f0f; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: #e0e0e0;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--lime:#d6ff3a;--bg:#0b0b0b;--card:#151515;--line:rgba(255,255,255,.08);--txt:#f2f2f2;--mut:#a3a3a3;--deep:#1e2a0c}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
+    ::selection{background:var(--lime);color:#0b0b0b}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+    .lt{font-weight:300}
+    h1,h2,h3{letter-spacing:-.035em;line-height:1.02}
+    h1 b,h2 b{font-weight:800}
 
-    /* ---------- topo ---------- */
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 22px 24px; max-width: 1000px; margin: 0 auto;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900; letter-spacing: -0.5px; color: #fff; }
-    .logo b { color: var(--verde); font-weight: 900; }
-    .logo img { width: 30px; height: 30px; border-radius: 8px; }
-    .nav-links { display: flex; gap: 22px; font-size: 14px; color: rgba(255,255,255,0.6); }
-    .nav-links a:hover { color: var(--verde); }
+    /* botoes */
+    .btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:99px;font-weight:700;font-size:16px;transition:transform .15s ease}
+    .btn:active{transform:scale(.97)}
+    .btn svg{width:20px;height:20px;flex:none}
+    .btn.lime{background:var(--lime);color:#0b0b0b}
+    .btn.dark{background:rgba(20,20,20,.72);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12)}
+    .btn.ink{background:#0b0b0b;color:#fff}
 
-    /* ---------- hero ---------- */
-    .hero {
-      position: relative; overflow: hidden;
-      padding: 70px 0 80px; text-align: center;
-    }
-    .hero::before {
-      content: ""; position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
-      width: 700px; height: 500px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(192,224,48,0.16), transparent 65%);
-      pointer-events: none;
-    }
-    .eyebrow {
-      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--verde);
-      border: 1px solid rgba(192,224,48,0.35); border-radius: 999px; padding: 6px 14px; margin-bottom: 24px;
-    }
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 60px); font-weight: 900; color: #fff;
-      letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 20px;
-    }
-    .hero h1 .g { color: var(--verde); }
-    .hero p.sub {
-      font-size: clamp(16px, 2.2vw, 20px); color: rgba(255,255,255,0.7);
-      max-width: 620px; margin: 0 auto 36px;
-    }
-    .cta {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--verde); color: #0a0a0a; font-weight: 800; font-size: 16px;
-      padding: 16px 30px; border-radius: 16px; transition: transform .15s ease, box-shadow .15s ease;
-      box-shadow: 0 10px 30px rgba(192,224,48,0.25);
-    }
-    .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(192,224,48,0.35); }
-    .cta-note { display: block; margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.4); }
+    /* hero em cartao */
+    .hero{position:relative;margin:10px;border-radius:30px;overflow:hidden;min-height:min(860px,calc(100svh - 20px));display:flex;flex-direction:column;background:#111}
+    .hero .bg{position:absolute;inset:0}
+    .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:74% 30%}
+    @media(min-width:1000px){.hero .bg img{object-position:60% 35%}.hero .bg::after{background:linear-gradient(90deg,rgba(8,12,16,.92) 0%,rgba(8,12,16,.6) 30%,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 72%,rgba(0,0,0,.55))!important}.hero .in{margin-top:auto;margin-bottom:auto;padding:40px 48px}}
+    .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.88) 78%,#0b0b0b 100%)}
+    .pillnav{position:relative;z-index:2;margin:14px;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;border-radius:99px;background:rgba(15,15,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
+    .logo{font-size:19px;font-weight:900;letter-spacing:.06em}
+    .logo b{color:var(--lime)}
+    .pillnav nav{display:flex;align-items:center;gap:6px}
+    .pillnav nav a.l{font-size:15px;color:#d4d4d4;padding:8px 12px}
+    .pillnav .btn{height:40px;padding:0 16px;font-size:15px}
+    @media(max-width:640px){.pillnav nav a.l{display:none}}
+    .hero .in{position:relative;z-index:2;margin-top:auto;padding:0 26px 34px;max-width:700px}
+    .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px 7px 12px;border-radius:99px;background:rgba(15,15,15,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);margin-bottom:20px}
+    .status i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(214,255,58,.2);animation:pulse 2s infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(214,255,58,0)}}
+    .hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:300}
+    .hero h1 b{color:var(--lime)}
+    .hero p{font-size:clamp(16px,1.8vw,19px);color:#d9d9d9;margin:18px 0 26px;max-width:540px}
+    .cta2{display:flex;flex-wrap:wrap;gap:10px}
+    .rate{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:#cfcfcf}
+    .rate svg{width:16px;height:16px;fill:var(--lime)}
 
-    /* ---------- modalidades ---------- */
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 44px; }
-    .tag {
-      font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.75);
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 999px; padding: 8px 16px;
+    /* faixa que corre */
+    .marq{overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+    .marq .tr{display:flex;gap:10px;width:max-content;animation:mq 38s linear infinite}
+    .marq span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:15px;font-weight:600;color:#d4d4d4;padding:10px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+    .marq span svg{width:16px;height:16px;stroke:var(--lime);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    @keyframes mq{to{transform:translateX(-50%)}}
+    @media (prefers-reduced-motion:reduce){.marq .tr{animation:none}}
+
+    /* numeros em blocos */
+    .bento{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto;gap:10px;margin:10px 0 0}
+    .bx{border-radius:26px;background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+    .bx.big{grid-row:span 2;background:var(--deep);border-color:rgba(214,255,58,.18)}
+    .bx .ic{width:46px;height:46px;border-radius:14px;background:rgba(214,255,58,.14);display:grid;place-items:center}
+    .bx .ic svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .bx .n{font-size:clamp(44px,6vw,76px);font-weight:300;letter-spacing:-.045em;line-height:1}
+    .bx .n sup{font-size:.36em;font-weight:600;color:var(--lime);letter-spacing:0;margin-left:4px;vertical-align:.95em}
+    .bx.big .n{font-size:clamp(72px,10vw,128px);color:#fff}
+    .bx p{font-size:15px;color:var(--mut);margin-top:8px}
+    .bx.big p{color:#d4e3b0;font-size:16px;max-width:280px}
+    @media(max-width:760px){.bento{grid-template-columns:1fr 1fr}.bx{min-height:140px;padding:20px}.bx.big{grid-column:span 2;grid-row:auto;min-height:230px}}
+
+    /* secoes */
+    .sec{padding:96px 0 0}
+    .sec h2{font-size:clamp(36px,5.2vw,64px);font-weight:300;max-width:760px}
+    .sec .lead{font-size:17px;color:var(--mut);margin-top:14px;max-width:520px}
+    .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 6px}
+    .arrows{display:flex;gap:8px}
+    .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;display:grid;place-items:center}
+    .arrows svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:640px){.arrows{display:none}}
+
+    /* cartoes que deslizam */
+    .slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 6px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .slider::-webkit-scrollbar{display:none}
+    .sc{flex:none;width:min(340px,82vw);height:560px;border-radius:28px;overflow:hidden;position:relative;scroll-snap-align:start;background:#111;border:1px solid var(--line)}
+    .sc.lime{background:var(--lime)}
+    .sc img{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:84%;height:auto}
+    .sc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(8,8,8,.85) 68%,#080808 100%)}
+    .sc .tag{position:absolute;top:16px;left:16px;z-index:2;font-size:13px;font-weight:800;padding:6px 10px;border-radius:99px;background:rgba(10,10,10,.75);color:#fff}
+    .sc .pr{position:absolute;top:16px;right:16px;z-index:2;font-size:13px;font-weight:800;padding:6px 11px;border-radius:99px;background:var(--lime);color:#0b0b0b}
+    .sc.lime .pr{background:#0b0b0b;color:var(--lime)}
+    .sc .cap{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+    .sc h3{font-size:28px;font-weight:800}
+    .sc p{font-size:15px;color:#cfcfcf;margin-top:8px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .chips span{font-size:13px;font-weight:600;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.12);color:#eee}
+
+    /* passos */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+    .st{border-radius:26px;background:var(--card);border:1px solid var(--line);padding:26px}
+    .st .k{width:40px;height:40px;border-radius:50%;background:var(--lime);color:#0b0b0b;font-weight:900;display:grid;place-items:center;margin-bottom:40px}
+    .st h3{font-size:24px;font-weight:800}
+    .st p{color:var(--mut);margin-top:8px;font-size:15px}
+    @media(max-width:760px){.steps{grid-template-columns:1fr}.st .k{margin-bottom:22px}}
+
+    /* final */
+    .final{margin:96px 0 0;border-radius:30px;background:var(--lime);color:#0b0b0b;padding:64px 26px;text-align:center}
+    .final h2{font-size:clamp(38px,6vw,72px);font-weight:300;max-width:none}
+    .final p{font-size:18px;margin:16px auto 28px;opacity:.75;max-width:460px}
+    .final .note{display:block;margin-top:14px;font-size:14px;opacity:.65}
+
+    footer{padding:40px 0 120px}
+    .foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;color:var(--mut);font-size:14px;padding:0 6px}
+    .foot nav{display:flex;gap:22px}
+    .foot a:hover{color:#fff}
+
+    /* barra fixa no celular */
+    .dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;display:none;gap:8px;padding:8px;border-radius:99px;background:rgba(18,18,18,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);transform:translateY(140%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+    .dock.on{transform:none}
+    .dock .btn{flex:1;justify-content:center;height:50px}
+    .dock .sq{flex:none;width:50px;padding:0;justify-content:center;background:#222;color:#fff}
+    @media(max-width:760px){.dock{display:flex}}
+
+    @media (prefers-reduced-motion:no-preference){
+      .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+      .reveal.in{opacity:1;transform:none}
     }
-
-    /* ---------- features ---------- */
-    .features { padding: 40px 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 20px; padding: 28px;
-    }
-    .card .ico { font-size: 26px; margin-bottom: 14px; }
-    .card h3 { color: #fff; font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-    .card p { color: rgba(255,255,255,0.6); font-size: 15px; }
-
-    /* ---------- faixa final ---------- */
-    .final { text-align: center; padding: 80px 0 40px; }
-    .final h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; color: #fff; letter-spacing: -1px; margin-bottom: 14px; }
-    .final p { color: rgba(255,255,255,0.6); margin-bottom: 30px; }
-
-    /* ---------- rodapé ---------- */
-    footer { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding: 30px 0 50px; }
-    .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .foot-links { display: flex; gap: 22px; font-size: 14px; color: rgba(255,255,255,0.55); }
-    .foot-links a:hover { color: var(--verde); }
-    .copy { font-size: 13px; color: rgba(255,255,255,0.35); }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo"><img src="logo.png" alt="Alvø" onerror="this.style.display='none'" />ALV<b>Ø</b></div>
-    <nav class="nav-links">
-      <a href="#recursos">Recursos</a>
-      <a href="suporte.html">Suporte</a>
-      <a href="privacy.html">Privacidade</a>
-    </nav>
+  <header class="hero" id="topo">
+    <div class="bg"><img src="img/hero-natacao.webp" alt="Largada de prova de natação em águas abertas no Rio, com touca do Alvø" /></div>
+    <div class="pillnav">
+      <a class="logo" href="#topo" aria-label="Alvø">ALV<b>Ø</b></a>
+      <nav>
+        <a class="l" href="#recursos">O que tem</a>
+        <a class="l" href="suporte.html">Suporte</a>
+        <a class="btn lime" href="https://apps.apple.com/app/id6780298704" target="_blank" rel="noopener">Baixar</a>
+      </nav>
+    </div>
+    <div class="in">
+      <span class="status"><i></i>1.800+ provas com inscrição aberta agora</span>
+      <h1>Todas as provas em <b>um app só.</b></h1>
+      <p>Corrida de rua, trail, triatlo, natação e ciclismo. O Alvø acha a prova, lembra do prazo e guarda cada medalha.</p>
+      <div class="cta2">
+        <a class="btn lime" id="heroCta" href="https://apps.apple.com/app/id6780298704" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+          Baixar na App Store</a>
+        <a class="btn dark" href="#recursos">Ver como funciona</a>
+      </div>
+      <div class="rate"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>Grátis para iPhone · <a href="android.html" style="text-decoration:underline;text-underline-offset:3px">Android? Entra na lista</a></div>
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Calendário de corridas</span>
-      <h1>Todas as corridas<br />num <span class="g">app só</span>.</h1>
-      <p class="sub">
-        Cansou de vasculhar mil sites pra achar uma prova? O Alvø reúne corridas de rua, trail,
-        triathlon, natação e ciclismo — do 5K à maratona, no Brasil e no mundo.
-      </p>
-      <a class="cta" href="https://apps.apple.com/app/id6780298704" target="_blank" rel="noopener">Baixar na App Store 🍏</a>
-      <span class="cta-note">Grátis · para iPhone</span>
+  <div class="marq" aria-hidden="true"><div class="tr" id="mq">
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Corrida de rua</span>
+    <span><svg viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg>Trail</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-7h5l3 7"/></svg>Triatlo</span>
+    <span><svg viewBox="0 0 24 24"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>Natação</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l5-8h4M11 8l3 8"/></svg>Ciclismo</span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>World Marathon Majors</span>
+    <span><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>Lembrete de inscrição</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg>Álbum de medalhas</span>
+  </div></div>
 
-      <div class="tags">
-        <span class="tag">Corrida de rua</span>
-        <span class="tag">Trail</span>
-        <span class="tag">Triathlon</span>
-        <span class="tag">Natação</span>
-        <span class="tag">Ciclismo</span>
-        <span class="tag">5K · 10K · 21K · 42K</span>
+  <main class="wrap">
+    <section class="bento reveal">
+      <div class="bx big">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <div><div class="n">7,6<sup>mil</sup></div><p>provas no app, de corrida de bairro até as Majors do mundo.</p></div>
       </div>
-    </div>
-  </section>
+      <div class="bx"><div class="n">2.200<sup>+</sup></div><p>cidades com prova cadastrada</p></div>
+      <div class="bx"><div class="n">37</div><p>países, do Brasil a Berlim</p></div>
+      <div class="bx"><div class="n">5</div><p>modalidades num lugar só</p></div>
+      <div class="bx"><div class="n">0<sup>R$</sup></div><p>grátis, sem pegadinha</p></div>
+    </section>
 
-  <section class="features wrap" id="recursos">
-    <div class="grid">
-      <div class="card">
-        <div class="ico">🎯</div>
-        <h3>Marque seus alvos</h3>
-        <p>Escolha as provas que vai correr. A gente te lembra do prazo de inscrição e faz a contagem regressiva até a largada.</p>
+    <section class="sec" id="recursos">
+      <div class="shead reveal">
+        <div>
+          <h2>Tudo pra sua <b>próxima prova.</b></h2>
+          <p class="lead">Arrasta pro lado. Cada tela é do app de verdade.</p>
+        </div>
+        <div class="arrows"><button type="button" aria-label="Anterior" data-d="-1"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Próximo" data-d="1"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
       </div>
-      <div class="card">
-        <div class="ico">🔍</div>
-        <h3>Descubra provas</h3>
-        <p>Busque por cidade, distância, modalidade e data. Milhares de provas organizadas num só lugar.</p>
+      <div class="slider" id="slider">
+        <article class="sc lime">
+          <span class="tag">01</span><span class="pr">Descobrir</span>
+          <img src="img/descobrir.webp" alt="Filtros de região e cidade no Alvø" loading="lazy" />
+          <div class="cap"><h3>Ache a prova em segundos</h3><p>Filtre por cidade, distância, data e modalidade.</p><div class="chips"><span>Cidade</span><span>Distância</span><span>Data</span></div></div>
+        </article>
+        <article class="sc">
+          <span class="tag">02</span><span class="pr">Alvo</span>
+          <img src="img/alvo.webp" alt="Página da Maratona de Berlim no Alvø" loading="lazy" />
+          <div class="cap"><h3>Marque seu alvo</h3><p>Contagem regressiva e aviso antes da inscrição fechar.</p><div class="chips"><span>Lembretes</span><span>Agenda</span></div></div>
+        </article>
+        <article class="sc lime">
+          <span class="tag">03</span><span class="pr">Conquistas</span>
+          <img src="img/conquistas.webp" alt="Perfil com conquistas e medalhas" loading="lazy" />
+          <div class="cap"><h3>Guarde cada medalha</h3><p>Tempo, distância e a foto da medalha no seu perfil.</p><div class="chips"><span>Tempo</span><span>Medalha</span></div></div>
+        </article>
+        <article class="sc">
+          <span class="tag">04</span><span class="pr">Juntos</span>
+          <img src="img/amigos.webp" alt="Provas com quem você segue marcado" loading="lazy" />
+          <div class="cap"><h3>Veja quem vai com você</h3><p>Siga outros corredores e mande parabéns na chegada.</p><div class="chips"><span>Seguir</span><span>Parabéns</span></div></div>
+        </article>
       </div>
-      <div class="card">
-        <div class="ico">🏅</div>
-        <h3>Guarde cada conquista</h3>
-        <p>Registre suas provas concluídas com a foto da medalha, seu tempo e distância. Sua temporada, no seu perfil.</p>
-      </div>
-      <div class="card">
-        <div class="ico">👟</div>
-        <h3>Corra com amigos</h3>
-        <p>Siga outros corredores, veja quem vai correr com você e mande um parabéns nas conquistas deles.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="final wrap">
-    <h2>Menos tempo procurando.<br />Mais tempo correndo.</h2>
-    <p>Ache sua próxima prova com o Alvø.</p>
-    <a class="cta" href="https://apps.apple.com/app/id6780298704" target="_blank" rel="noopener">Baixar na App Store 🍏</a>
-  </section>
+    <section class="sec">
+      <h2 class="reveal">Do cadastro à <b>linha de chegada.</b></h2>
+      <div class="steps">
+        <div class="st reveal"><div class="k">1</div><h3>Baixa e escolhe a cidade</h3><p>Em um minuto o app já mostra as provas perto de você.</p></div>
+        <div class="st reveal"><div class="k">2</div><h3>Favorita e marca o alvo</h3><p>A gente avisa quando a inscrição estiver fechando e conta os dias até a largada.</p></div>
+        <div class="st reveal"><div class="k">3</div><h3>Corre e guarda a medalha</h3><p>Registra a conquista e compartilha com quem acompanhou sua jornada.</p></div>
+      </div>
+    </section>
+
+    <section class="final reveal">
+      <h2>Seu próximo alvo <b>começa aqui.</b></h2>
+      <p>Baixa o Alvø e monta sua agenda de provas em um minuto.</p>
+      <a class="btn ink" href="https://apps.apple.com/app/id6780298704" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+        Baixar na App Store</a>
+      <span class="note">Grátis para iPhone · <a href="android.html" style="text-decoration:underline;text-underline-offset:3px">Android? Entra na lista</a></span>
+    </section>
+  </main>
 
   <footer>
-    <div class="wrap foot-in">
-      <div class="logo" style="font-size:18px;">ALV<b>Ø</b></div>
-      <div class="foot-links">
-        <a href="suporte.html">Suporte</a>
-        <a href="privacy.html">Privacidade</a>
-        <a href="mailto:valeriaromanotav@gmail.com">Contato</a>
-      </div>
-      <div class="copy">© 2026 Alvø</div>
+    <div class="wrap foot">
+      <a class="logo" href="#topo" style="font-size:17px">ALV<b>Ø</b></a>
+      <nav><a href="suporte.html">Suporte</a><a href="privacy.html">Privacidade</a><a href="mailto:valeriaromanotav@gmail.com">Contato</a></nav>
+      <span>© 2026 Alvø</span>
     </div>
   </footer>
 
+  <div class="dock" id="dock">
+    <a class="btn sq" href="#recursos" aria-label="Ver como funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></a>
+    <a class="btn lime" href="https://apps.apple.com/app/id6780298704" target="_blank" rel="noopener">Baixar grátis</a>
+  </div>
+
+  <script>
+    (function(){
+      // Android: troca os botoes da App Store pela lista de espera
+      if(/android/i.test(navigator.userAgent)){
+        var AND='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>';
+        document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function(a){
+          a.href='android.html';a.removeAttribute('target');
+          var big=a.querySelector('svg');
+          a.innerHTML=big?AND+'Entrar na lista do Android':(a.closest('.dock')?'Entrar na lista do Android':'Lista Android');
+        });
+      }
+      // faixa infinita: duplica os itens
+      var mq=document.getElementById('mq'); mq.innerHTML+=mq.innerHTML;
+      // setas do slider
+      var sl=document.getElementById('slider');
+      document.querySelectorAll('.arrows button').forEach(function(b){b.onclick=function(){sl.scrollBy({left:+b.dataset.d*352,behavior:'smooth'})}});
+      // barra fixa aparece depois do hero
+      var dock=document.getElementById('dock'),cta=document.getElementById('heroCta');
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(e){dock.classList.toggle('on',!e[0].isIntersecting)}).observe(cta);
+        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+        document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+      }else{document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});dock.classList.add('on')}
+    })();
+  </script>
 </body>
 </html>
