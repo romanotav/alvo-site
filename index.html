@@ -269,6 +269,8 @@
           a.innerHTML=big?AND+'Entrar na lista do Android':(a.closest('.dock')?'Entrar na lista do Android':'Lista Android');
         });
       }
+      // leva a origem da divulgacao (utm) pra lista do Android
+      if(location.search){document.querySelectorAll('a[href="android.html"]').forEach(function(a){a.href='android.html'+location.search;});}
       // faixa infinita: duplica os itens
       var mq=document.getElementById('mq'); mq.innerHTML+=mq.innerHTML;
       // setas do slider
