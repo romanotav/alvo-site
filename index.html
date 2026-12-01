@@ -18,7 +18,7 @@
   <meta name="apple-itunes-app" content="app-id=6780298704" />
   <meta name="theme-color" content="#0b0b0b" />
   <link rel="icon" href="logo.png" />
-  <link rel="preload" as="image" href="img/hero-natacao.webp" />
+  <link rel="preload" as="image" href="img/hero-corrida.webp" />
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     :root{--lime:#d6ff3a;--bg:#0b0b0b;--card:#151515;--line:rgba(255,255,255,.08);--txt:#f2f2f2;--mut:#a3a3a3;--deep:#1e2a0c}
@@ -43,8 +43,8 @@
     /* hero em cartao */
     .hero{position:relative;margin:10px;border-radius:30px;overflow:hidden;min-height:min(860px,calc(100svh - 20px));display:flex;flex-direction:column;background:#111}
     .hero .bg{position:absolute;inset:0}
-    .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:74% 30%}
-    @media(min-width:1000px){.hero .bg img{object-position:60% 35%}.hero .bg::after{background:linear-gradient(90deg,rgba(8,12,16,.92) 0%,rgba(8,12,16,.6) 30%,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 72%,rgba(0,0,0,.55))!important}.hero .in{margin-top:auto;margin-bottom:auto;padding:40px 48px}}
+    .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:75% 30%}
+    @media(min-width:1000px){.hero .bg img{object-position:70% 40%}.hero .bg::after{background:linear-gradient(90deg,rgba(8,12,16,.92) 0%,rgba(8,12,16,.6) 30%,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 72%,rgba(0,0,0,.55))!important}.hero .in{margin-top:auto;margin-bottom:auto;padding:40px 48px}}
     .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.88) 78%,#0b0b0b 100%)}
     .pillnav{position:relative;z-index:2;margin:14px;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;border-radius:99px;background:rgba(15,15,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
     .logo{font-size:19px;font-weight:900;letter-spacing:.06em}
@@ -64,7 +64,7 @@
     .rate{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:#cfcfcf}
     .rate svg{width:16px;height:16px;fill:var(--lime)}
     /* hero-mob: primeira dobra mais limpa no celular */
-    @media(max-width:640px){.hero .status,.hero .cta2 .btn.dark{display:none}.hero .in{padding:0 22px 26px}.hero h1{font-size:40px}.hero p{font-size:16px;margin:12px 0 20px}.hero .cta2 .btn.lime{width:100%;justify-content:center}.hero .rate{margin-top:14px}.hero .bg img{object-position:72% 20%}.hero .bg::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 48%,rgba(0,0,0,.75) 66%,#0b0b0b 92%)}}
+    @media(max-width:640px){.hero .status,.hero .cta2 .btn.dark{display:none}.hero .in{padding:0 22px 26px}.hero h1{font-size:40px}.hero p{font-size:16px;margin:12px 0 20px}.hero .cta2 .btn.lime{width:100%;justify-content:center}.hero .rate{margin-top:14px}.hero .bg img{object-position:75% 20%}.hero .bg::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 48%,rgba(0,0,0,.75) 66%,#0b0b0b 92%)}}
 
     /* faixa que corre */
     .marq{overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -156,7 +156,7 @@
 <body>
 
   <header class="hero" id="topo">
-    <div class="bg"><img src="img/hero-natacao.webp" alt="Largada de prova de natação em águas abertas no Rio, com touca do Alvø" /></div>
+    <div class="bg"><img src="img/hero-corrida.webp" alt="Pessoa correndo na orla do Rio ao entardecer, com boné do Alvø" /></div>
     <div class="pillnav">
       <a class="logo" href="#topo" aria-label="Alvø">ALV<b>Ø</b></a>
       <nav>
