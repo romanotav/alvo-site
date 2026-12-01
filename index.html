@@ -144,6 +144,14 @@
       .reveal.in{opacity:1;transform:none}
     }
   </style>
+  <!-- PostHog (grátis): visitas, UTMs da campanha e cliques. Sem cookies. -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_zF9Ng2oYiNxDgXrLBh2NJams74nTmUDPykodLdEN3wzY',{api_host:'https://eu.i.posthog.com',persistence:'memory',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,person_profiles:'identified_only',capture_dead_clicks:false,capture_performance:false,disable_surveys:true});
+    posthog.register({site_pagina:'home'});
+    window.alvoUTM=function(){var p=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(p.get(k))o[k]=p.get(k)});return o};
+    posthog.register(window.alvoUTM());
+  </script>
 </head>
 <body>
 
@@ -271,6 +279,14 @@
       }
       // leva a origem da divulgacao (utm) pra lista do Android
       if(location.search){document.querySelectorAll('a[href="android.html"]').forEach(function(a){a.href='android.html'+location.search;});}
+      // analytics: clique nos botoes de baixar (App Store ou lista Android)
+      document.querySelectorAll('a[href*="apps.apple.com"],a[href^="android.html"]').forEach(function(a){
+        var onde=a.closest('.pillnav')?'menu':a.id==='heroCta'?'hero':a.closest('.dock')?'barra_fixa':a.closest('.rate')?'hero_android':a.closest('.note')?'final_android':'final';
+        a.addEventListener('click',function(){
+          var ev=a.href.indexOf('apps.apple.com')>-1?'clique_app_store':'clique_lista_android';
+          if(window.posthog&&posthog.capture)posthog.capture(ev,{botao:onde},{transport:'sendBeacon'});
+        });
+      });
       // faixa infinita: duplica os itens
       var mq=document.getElementById('mq'); mq.innerHTML+=mq.innerHTML;
       // setas do slider

@@ -56,6 +56,14 @@
     .btn.dark{background:#1c1c1c;color:#fff;border:1px solid var(--line)}
     .done .formwrap{display:none}.done .ok{display:block}
   </style>
+  <!-- PostHog (grátis): visitas, UTMs da campanha e cliques. Sem cookies. -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_zF9Ng2oYiNxDgXrLBh2NJams74nTmUDPykodLdEN3wzY',{api_host:'https://eu.i.posthog.com',persistence:'memory',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,person_profiles:'identified_only',capture_dead_clicks:false,capture_performance:false,disable_surveys:true});
+    posthog.register({site_pagina:'lista_android'});
+    window.alvoUTM=function(){var p=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(p.get(k))o[k]=p.get(k)});return o};
+    posthog.register(window.alvoUTM());
+  </script>
 </head>
 <body>
   <div class="card" id="card">
@@ -113,7 +121,7 @@
         fetch(URL,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
           body:JSON.stringify({email:email,cidade:cidade||null,quer_testar:testar,aceita_novidades:novidades,origem:origem})})
         .then(function(r){
-          if(r.ok||r.status===409){done(testar);return;}
+          if(r.ok||r.status===409){if(window.posthog&&posthog.capture)posthog.capture('entrou_lista_android',{quer_testar:testar,aceita_novidades:novidades,ja_estava:r.status===409});done(testar);return;}
           throw new Error(r.status);
         })
         .catch(function(){err.textContent='Não deu pra enviar agora. Tenta de novo em instantes.';go.disabled=false;go.textContent='Entrar na lista';});
