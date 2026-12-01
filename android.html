@@ -71,9 +71,10 @@
           <label class="f"><span>Seu e-mail</span><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@gmail.com" required maxlength="200" /></label>
           <label class="f"><span>Cidade onde você corre (opcional)</span><input id="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Curitiba" maxlength="80" /></label>
           <label class="chk"><input id="testar" type="checkbox" /><span><b>Quero testar antes</b><small>Use o mesmo Gmail da sua conta da Play Store, que é por ele que liberamos o teste.</small></span></label>
+          <label class="chk"><input id="novidades" type="checkbox" /><span><b>Quero receber novidades do Alvø</b><small>Provas novas, desafios e ofertas de parceiros por e-mail. Dá pra sair quando quiser.</small></span></label>
           <div class="err" id="err" role="alert"></div>
           <button id="go" type="submit">Entrar na lista</button>
-          <p class="legal">Usamos seu e-mail só pra avisar do lançamento e do teste. Nada de spam. <a href="privacy.html">Privacidade</a></p>
+          <p class="legal">Sem a opção de novidades, usamos seu e-mail só pra avisar do lançamento e do teste. <a href="privacy.html">Privacidade</a></p>
         </form>
       </div>
 
@@ -106,10 +107,11 @@
         var email=document.getElementById('email').value.trim();
         var cidade=document.getElementById('cidade').value.trim();
         var testar=document.getElementById('testar').checked;
+        var novidades=document.getElementById('novidades').checked;
         if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Confere o e-mail, parece que faltou alguma coisa.';return;}
         go.disabled=true;go.textContent='Enviando...';
         fetch(URL,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
-          body:JSON.stringify({email:email,cidade:cidade||null,quer_testar:testar,origem:origem})})
+          body:JSON.stringify({email:email,cidade:cidade||null,quer_testar:testar,aceita_novidades:novidades,origem:origem})})
         .then(function(r){
           if(r.ok||r.status===409){done(testar);return;}
           throw new Error(r.status);
